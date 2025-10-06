@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       debugShowCheckedModeBanner: false,
-      home: const MyHomePage(title: 'Hello, Sykes !'),
+      home: const MyHomePage(title: 'Mysteri Boxxxxxxxxxx'),
     );
   }
 }
@@ -33,19 +33,25 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+  var _counter;
 
-  void _incrementCounter() {
+  void _zonk() {
     setState(() {
 
-      _counter += 5;
+      _counter = "ZONK";
     });
   }
 
-  void _decrementCounter() {
+  void _motor() {
     setState(() {
 
-      _counter--;
+      _counter  = "MOTOR";
+    });
+  }
+
+  void _mobil(){
+    setState((){
+      _counter = "MOBIL";
     });
   }
 
@@ -65,7 +71,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const Text('Tekan + untuk menambah 5, tekan - untuk mengurangi 1 :'),
+            const Text('Pilih Salah Satu Tombol Dibawah Ini :'),
             Text(
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
@@ -77,17 +83,24 @@ class _MyHomePageState extends State<MyHomePage> {
         mainAxisAlignment: MainAxisAlignment.end, 
         children: [
           FloatingActionButton(
-            onPressed: _incrementCounter,
-            tooltip: 'Increment',
-            child: const Icon(Icons.add),
+            onPressed: _motor,
+            tooltip: 'motor',
+            child: const Icon(Icons.close),
             backgroundColor: Colors.grey,
           ),
           SizedBox(width: 16),
           FloatingActionButton(
-            onPressed: _decrementCounter,
-            tooltip: 'Decrement',
-            child: const Icon(Icons.remove),
+            onPressed: _zonk,
+            tooltip: 'zonk',
+            child: const Icon(Icons.close),
             backgroundColor: Colors.grey,
+          ),
+          SizedBox(width: 16),
+          FloatingActionButton(
+          onPressed: _mobil,
+          tooltip: 'mobil',
+          child: const Icon(Icons.close),
+          backgroundColor: Colors.grey,
           ),
         ],
       ), // This trailing comma makes auto-formatting nicer for build methods.
